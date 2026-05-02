@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 2 - Carrusel de Imágenes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+        }
+        
+        .intro {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+        
+        .carousel-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+        
+        .carousel {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            object-fit: cover;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+        
+        button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 50%;
+        }
+        
+        button:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Práctica 2: Desarrollo Web con HTML, CSS y JavaScript</h1>
+        <p>Estudiante: Willian Humberto Rivadeneira Concha</p>
+    </header>
+    <section class="intro">
+        <h2>Carrusel de Imágenes</h2>
+        <p>Este ejercicio demuestra la creación de un carrusel de imágenes interactivo utilizando HTML para la estructura, CSS para los estilos y JavaScript para la funcionalidad. El carrusel permite navegar entre imágenes usando botones de flecha.</p>
+        <p>Características:</p>
+        <ul>
+            <li>Navegación cíclica (de la última imagen a la primera).</li>
+            <li>Botones de flecha para avanzar y retroceder.</li>
+            <li>Diseño responsivo básico.</li>
+        </ul>
+    </section>
+    <section class="carousel-container">
+        <div class="carousel">
+            <img src="https://picsum.photos/600/400?random=1" alt="Imagen 1" class="slide active">
+            <img src="https://picsum.photos/600/400?random=2" alt="Imagen 2" class="slide">
+            <img src="https://picsum.photos/600/400?random=3" alt="Imagen 3" class="slide">
+            <img src="https://picsum.photos/600/400?random=4" alt="Imagen 4" class="slide">
+            <div class="buttons">
+                <button id="prev">←</button>
+                <button id="next">→</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        document.getElementById('next').addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        });
+
+        document.getElementById('prev').addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+
+</html>
